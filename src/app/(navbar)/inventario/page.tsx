@@ -1,59 +1,60 @@
 import { Equipo } from "@/types/equipo";
-
-const equiposList: Equipo[] = [
-    {
-        id: "1",
-        nombre: "Laptop Desarrollo 01",
-        tipo: "Laptop",
-        marca: "Dell",
-        modelo: "Latitude 5420",
-        numeroSerie: "DL5420-0001",
-        estado: "Asignado",
-        asignadoA: "Juan Pérez",
-    },
-    {
-        id: "2",
-        nombre: "Monitor Oficina 03",
-        tipo: "Impresora",
-        marca: "LG",
-        modelo: "24MK430H",
-        numeroSerie: "LG24-0003",
-        estado: "Disponible",
-    },
-];
+import { createClient } from "@/lib/supabase/client";
 
 export default async function EquiposPage() {
-    const equipos = equiposList;
+    const supabase = await createClient();
 
+  const { data: equipos, error } = await supabase
+    .from("equipos")
+    .select("*")
+    .order("created_at", { ascending: false })
+    .returns<Equipo[]>();
+
+  if (error) {
     return (
-        <div className="p-6">
-            <h1 className="text-2xl font-bold mb-4">Inventario de Equipos</h1>
-            <table className="w-full border-collapse border border-gray-300">
-                <thead>
-                    <tr className="bg-gray-100">
-                        <th className="border p-2 text-left">Nombre</th>
-                        <th className="border p-2 text-left">Tipo</th>
-                        <th className="border p-2 text-left">Marca / Modelo</th>
-                        <th className="border p-2 text-left">N° Serie</th>
-                        <th className="border p-2 text-left">Estado</th>
-                        <th className="border p-2 text-left">Asignado a</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    {equipos.map((equipo) => (
-                        <tr key={equipo.id}>
-                            <td className="border p-2">{equipo.nombre}</td>
-                            <td className="border p-2">{equipo.tipo}</td>
-                            <td className="border p-2">
-                                {equipo.marca} {equipo.modelo}
-                            </td>
-                            <td className="border p-2">{equipo.numeroSerie}</td>
-                            <td className="border p-2">{equipo.estado}</td>
-                            <td className="border p-2">{equipo.asignadoA ?? "—"}</td>
-                        </tr>
-                    ))}
-                </tbody>
-            </table>
-        </div>
+      <div className="p-6 text-red-600">
+        Error al cargar equipos: {error.message}
+      </div>
     );
+  }
+
+  return (
+    <div className="p-6">
+      <h1 className="text-2xl font-bold mb-4">Inventario de Equipos</h1>
+      <table className="w-full border-collapse border border-gray-300">
+        <thead>
+          <tr className="bg-gray-100">
+            <th className="border p-2 text-left">ID</th>
+            <th className="border p-2 text-left">Fecha de Registro</th>
+            <th className="border p-2 text-left">Tipo</th>
+            <th className="border p-2 text-left">Marca</th>
+            <th className="border p-2 text-left">Modelo</th>
+            <th className="border p-2 text-left">N° Serie</th>
+            <th className="border p-2 text-left">Estado</th>
+            <th className="border p-2 text-left">Asignado a</th>
+            <th className="border p-2 text-left">Área</th>
+            <th className="border p-2 text-left">Accesorios</th>
+            <th className="border p-2 text-left">Comentario</th>
+          </tr>
+        </thead>
+        <tbody>
+          {equipos?.map((equipo) => (
+            <tr key={equipo.id}>
+              <td className="border p-2">{equipo.id}</td>
+              <td className="border p-2">{equipo.created_at}</td>
+              <td className="border p-2">{equipo.type}</td>
+              <td className="border p-2">{equipo.brand}</td>
+              <td className="border p-2">{equipo.model}</td>
+              <td className="border p-2">{equipo.serial_number}</td>
+              <td className="border p-2">{equipo.status}</td>
+              <td className="border p-2">{equipo.assigned_to ?? "—"}</td>
+              <td className="border p-2">{equipo.area ?? "—"}</td>
+              <td className="border p-2">{equipo.accessories ?? "—"}</td>
+              <td className="border p-2">{equipo.comment ?? "—"}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
 };

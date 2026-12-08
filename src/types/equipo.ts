@@ -1,11 +1,14 @@
 export interface Equipo {
-    id: string;
-    nombre: string;
-    tipo: "Laptop" | "PC" | "Impresora";
-    marca: string;
-    modelo: string;
-    numeroSerie: string;
-    estado: "Disponible" | "Asignado" | "Mantenimiento" | "Baja";
-    asignadoA?: string;
-    fechaCompra?: string;
+id: string;
+  created_at: string;
+  serial_number: string;
+  brand: string;
+  model: string;
+  type: string;
+  assigned_to: string | null;
+  area: string | null;
+  accessories: string | null;
+  status: string;
+  updated_at: string | null;
+  comment: string | null;
 }
