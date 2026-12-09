@@ -1,18 +1,39 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
+import { createClient } from "@/lib/supabase/client";
 
 export default function LoginPage() {
+  const router = useRouter();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
+  const [loading, setLoading] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
+    setLoading(true);
 
-    // Más adelante esto llamará a tu Route Handler: /api/login
-    console.log("Intentando login con:", email);
+    const supabase = createClient();
+
+    const { error } = await supabase.auth.signInWithPassword({
+      email,
+      password,
+    });
+
+    setLoading(false);
+
+    if (error) {
+      console.error("Error de Supabase:", error);
+      setError("Correo o contraseña incorrectos");
+      return;
+    }
+
+    // Refresca para que el Server Component relea la sesión, y navega
+    router.refresh();
+    router.push("/inventario");
   };
 
   return (
@@ -49,9 +70,10 @@ export default function LoginPage() {
 
         <button
           type="submit"
-          className="w-full rounded bg-black py-2 text-white"
+          disabled={loading}
+          className="w-full rounded bg-black py-2 text-white disabled:opacity-50"
         >
-          Entrar
+          {loading ? "Entrando..." : "Entrar"}
         </button>
       </form>
     </div>

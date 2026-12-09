@@ -1,5 +1,5 @@
 export interface Equipo {
-id: string;
+  id: string;
   created_at: string;
   serial_number: string;
   brand: string;

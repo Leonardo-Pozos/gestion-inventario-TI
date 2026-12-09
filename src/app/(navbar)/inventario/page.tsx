@@ -2,7 +2,7 @@ import { Equipo } from "@/types/equipo";
 import { createClient } from "@/lib/supabase/client";
 
 export default async function EquiposPage() {
-    const supabase = await createClient();
+  const supabase = await createClient();
 
   const { data: equipos, error } = await supabase
     .from("equipos")
