@@ -2,35 +2,102 @@
 
 import Link from "next/link";
 import { useTransition } from "react";
+import { toast } from "sonner";
+import { Pencil, Trash2, Loader2 } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "@/components/ui/alert-dialog";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 import { eliminarEquipo } from "../inventario/actions";
 
 export default function EquipoActions({ id }: { id: string }) {
   const [isPending, startTransition] = useTransition();
 
   const handleDelete = () => {
-    const confirmado = confirm("¿Seguro que quieres eliminar este equipo?");
-    if (!confirmado) return;
-
-    startTransition(() => {
-      eliminarEquipo(id);
+    startTransition(async () => {
+      try {
+        await eliminarEquipo(id);
+        toast.success("Equipo eliminado correctamente");
+      } catch (error) {
+        toast.error("No se pudo eliminar el equipo", {
+          description:
+            error instanceof Error
+              ? error.message
+              : "Ocurrió un error inesperado. Intenta de nuevo.",
+        });
+      }
     });
   };
 
   return (
-    <div className="flex gap-2">
-      <Link
-        href={`/inventario/${id}/editar`}
-        className="rounded border px-2 py-1 text-sm hover:bg-gray-100"
-      >
-        Editar
-      </Link>
-      <button
-        onClick={handleDelete}
-        disabled={isPending}
-        className="rounded border border-red-300 px-2 py-1 text-sm text-red-600 hover:bg-red-50 disabled:opacity-50"
-      >
-        {isPending ? "Eliminando..." : "Eliminar"}
-      </button>
+    <div className="flex items-center gap-1">
+      <Tooltip>
+        <TooltipTrigger
+          render={
+            <Button
+              variant="ghost"
+              size="icon"
+              className="h-8 w-8"
+              nativeButton={false}
+              render={<Link href={`/inventario/${id}/editar`} />}
+            >
+              <Pencil className="h-4 w-4 text-slate-600" />
+            </Button>
+          }
+        />
+        <TooltipContent>Editar</TooltipContent>
+      </Tooltip>
+
+      <AlertDialog>
+        <AlertDialogTrigger
+          render={
+            <Button
+              variant="ghost"
+              size="icon"
+              disabled={isPending}
+              className="h-8 w-8 hover:bg-red-50"
+            >
+              {isPending ? (
+                <Loader2 className="h-4 w-4 animate-spin text-red-600" />
+              ) : (
+                <Trash2 className="h-4 w-4 text-red-600" />
+              )}
+            </Button>
+          }
+        />
+
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>¿Eliminar este equipo?</AlertDialogTitle>
+            <AlertDialogDescription>
+              Esta acción no se puede deshacer. El equipo se eliminará
+              permanentemente del inventario.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Cancelar</AlertDialogCancel>
+            <AlertDialogAction
+              onClick={handleDelete}
+              className="bg-red-500 hover:bg-red-700 focus:ring-red-600"
+            >
+              Eliminar
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </div>
   );
 }

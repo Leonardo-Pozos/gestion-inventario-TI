@@ -2,6 +2,26 @@ import { createClient } from "@/lib/supabase/server";
 import { Equipo } from "@/types/equipo";
 import { actualizarEquipo } from "../../actions";
 import { notFound } from "next/navigation";
+import {
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+  CardDescription,
+} from "@/components/ui/card";
+import { Label } from "@/components/ui/label";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import SubmitButton from "@/app/(navbar)/components/SubmitButton";
+import Link from "next/link";
+import { Button } from "@/components/ui/button";
 
 export default async function EditarEquipoPage({
   params,
@@ -27,115 +47,131 @@ export default async function EditarEquipoPage({
 
   return (
     <div className="p-6">
-      <h1 className="text-2xl font-bold mb-4">Editar Equipo</h1>
+      <div className="mb-6">
+        <h1 className="text-2xl font-bold text-slate-900">Editar Equipo</h1>
+        <p className="text-sm text-slate-500">
+          N° de serie: {equipo.serial_number}
+        </p>
+      </div>
 
-      <form action={actualizarConId} className="max-w-lg space-y-4">
-        <div>
-          <label className="block text-sm font-medium">N° Serie</label>
-          <input
-            name="serial_number"
-            defaultValue={equipo.serial_number}
-            required
-            className="mt-1 w-full rounded border p-2"
-          />
-        </div>
+      <Card className="max-w-2xl">
+        <CardHeader>
+          <CardTitle className="text-base">Datos del equipo</CardTitle>
+          <CardDescription>
+            Los campos marcados con * son obligatorios
+          </CardDescription>
+        </CardHeader>
+        <CardContent>
+          <form action={actualizarConId} className="space-y-5">
+            <div className="space-y-2">
+              <Label htmlFor="serial_number">N° Serie *</Label>
+              <Input
+                id="serial_number"
+                name="serial_number"
+                defaultValue={equipo.serial_number}
+                required
+              />
+            </div>
 
-        <div className="grid grid-cols-2 gap-4">
-          <div>
-            <label className="block text-sm font-medium">Marca</label>
-            <input
-              name="brand"
-              defaultValue={equipo.brand}
-              required
-              className="mt-1 w-full rounded border p-2"
-            />
-          </div>
-          <div>
-            <label className="block text-sm font-medium">Modelo</label>
-            <input
-              name="model"
-              defaultValue={equipo.model}
-              required
-              className="mt-1 w-full rounded border p-2"
-            />
-          </div>
-        </div>
+            <div className="grid grid-cols-2 gap-4">
+              <div className="space-y-2">
+                <Label htmlFor="brand">Marca *</Label>
+                <Input
+                  id="brand"
+                  name="brand"
+                  defaultValue={equipo.brand}
+                  required
+                />
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="model">Modelo *</Label>
+                <Input
+                  id="model"
+                  name="model"
+                  defaultValue={equipo.model}
+                  required
+                />
+              </div>
+            </div>
 
-        <div>
-          <label className="block text-sm font-medium">Tipo</label>
-          <select
-            name="type"
-            defaultValue={equipo.type}
-            required
-            className="mt-1 w-full rounded border p-2"
-          >
-            <option value="Laptop">Laptop</option>
-            <option value="Desktop">Desktop</option>
-            <option value="Monitor">Monitor</option>
-            <option value="Impresora">Impresora</option>
-            <option value="Otro">Otro</option>
-          </select>
-        </div>
+            <div className="space-y-2">
+              <Label htmlFor="type">Tipo *</Label>
+              <Select name="type" required defaultValue={equipo.type}>
+                <SelectTrigger id="type" className="w-full">
+                  <SelectValue placeholder="Selecciona un tipo" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="Laptop">Laptop</SelectItem>
+                  <SelectItem value="Desktop">Desktop</SelectItem>
+                  <SelectItem value="Monitor">Monitor</SelectItem>
+                  <SelectItem value="Impresora">Impresora</SelectItem>
+                  <SelectItem value="Otro">Otro</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
 
-        <div className="grid grid-cols-2 gap-4">
-          <div>
-            <label className="block text-sm font-medium">Área</label>
-            <input
-              name="area"
-              defaultValue={equipo.area ?? ""}
-              className="mt-1 w-full rounded border p-2"
-            />
-          </div>
-          <div>
-            <label className="block text-sm font-medium">Asignado a</label>
-            <input
-              name="assigned_to"
-              defaultValue={equipo.assigned_to ?? ""}
-              className="mt-1 w-full rounded border p-2"
-            />
-          </div>
-        </div>
+            <div className="grid grid-cols-2 gap-4">
+              <div className="space-y-2">
+                <Label htmlFor="area">Área</Label>
+                <Input id="area" name="area" defaultValue={equipo.area ?? ""} />
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="assigned_to">Asignado a</Label>
+                <Input
+                  id="assigned_to"
+                  name="assigned_to"
+                  defaultValue={equipo.assigned_to ?? ""}
+                />
+              </div>
+            </div>
 
-        <div>
-          <label className="block text-sm font-medium">Estado</label>
-          <select
-            name="status"
-            defaultValue={equipo.status}
-            required
-            className="mt-1 w-full rounded border p-2"
-          >
-            <option value="Disponible">Disponible</option>
-            <option value="Asignado">Asignado</option>
-            <option value="Mantenimiento">Mantenimiento</option>
-            <option value="Baja">Baja</option>
-          </select>
-        </div>
+            <div className="space-y-2">
+              <Label htmlFor="status">Estado *</Label>
+              <Select name="status" required defaultValue={equipo.status}>
+                <SelectTrigger id="status" className="w-full">
+                  <SelectValue placeholder="Selecciona un estado" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="Disponible">Disponible</SelectItem>
+                  <SelectItem value="Asignado">Asignado</SelectItem>
+                  <SelectItem value="Mantenimiento">Mantenimiento</SelectItem>
+                  <SelectItem value="Baja">Baja</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
 
-        <div>
-          <label className="block text-sm font-medium">Accesorios</label>
-          <input
-            name="accessories"
-            defaultValue={equipo.accessories ?? ""}
-            className="mt-1 w-full rounded border p-2"
-          />
-        </div>
+            <div className="space-y-2">
+              <Label htmlFor="accessories">Accesorios</Label>
+              <Input
+                id="accessories"
+                name="accessories"
+                defaultValue={equipo.accessories ?? ""}
+              />
+            </div>
 
-        <div>
-          <label className="block text-sm font-medium">Comentario</label>
-          <textarea
-            name="comment"
-            defaultValue={equipo.comment ?? ""}
-            className="mt-1 w-full rounded border p-2"
-          />
-        </div>
+            <div className="space-y-2">
+              <Label htmlFor="comment">Comentario</Label>
+              <Textarea
+                id="comment"
+                name="comment"
+                defaultValue={equipo.comment ?? ""}
+                rows={3}
+              />
+            </div>
 
-        <button
-          type="submit"
-          className="rounded bg-black px-4 py-2 text-white"
-        >
-          Guardar cambios
-        </button>
-      </form>
+            <div className="flex justify-end border-t border-slate-100 pt-4">
+              <Button
+                className="gap-5 bg-red-700 text-white hover:bg-red-800"
+              >
+                <Link href="/inventario">
+                  Cancelar
+                </Link>
+              </Button>
+              <SubmitButton label="Guardar cambios" />
+            </div>
+          </form>
+        </CardContent>
+      </Card>
     </div>
   );
 }
