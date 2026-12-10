@@ -12,11 +12,11 @@ export default function NavbarLayout({
         <div>
           <h2 className="mb-6 text-lg font-bold">Inventario</h2>
           <nav className="flex flex-col gap-2">
-            <Link href="/equipos" className="rounded p-2 hover:bg-gray-200">
+            <Link href="/inventario" className="rounded p-2 hover:bg-gray-200">
               Equipos
             </Link>
             <Link
-              href="/equipos/nuevo"
+              href="/inventario/nuevo"
               className="rounded p-2 hover:bg-gray-200"
             >
               Agregar equipo
