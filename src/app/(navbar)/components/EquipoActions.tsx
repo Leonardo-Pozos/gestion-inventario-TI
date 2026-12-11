@@ -88,10 +88,10 @@ export default function EquipoActions({ id }: { id: string }) {
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancelar</AlertDialogCancel>
+            <AlertDialogCancel className="cursor-pointer">Cancelar</AlertDialogCancel>
             <AlertDialogAction
               onClick={handleDelete}
-              className="bg-red-500 hover:bg-red-700 focus:ring-red-600"
+              className="bg-red-500 hover:bg-red-700 focus:ring-red-600 cursor-pointer"
             >
               Eliminar
             </AlertDialogAction>
