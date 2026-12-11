@@ -73,7 +73,7 @@ export default function EquipoForm({
             <SelectTrigger id="type" className="w-full bg-white">
               <SelectValue placeholder="Selecciona un tipo" />
             </SelectTrigger>
-            <SelectContent>
+            <SelectContent className="bg-white z-50 shadow-lg">
               <SelectItem value="Laptop">Laptop</SelectItem>
               <SelectItem value="Desktop">Desktop</SelectItem>
               <SelectItem value="Monitor">Monitor</SelectItem>
@@ -112,7 +112,7 @@ export default function EquipoForm({
             <SelectTrigger id="status" className="w-full bg-white">
               <SelectValue placeholder="Selecciona un estado" />
             </SelectTrigger>
-            <SelectContent>
+            <SelectContent className="bg-white z-50 shadow-lg">
               <SelectItem value="Disponible">Disponible</SelectItem>
               <SelectItem value="Asignado">Asignado</SelectItem>
               <SelectItem value="Mantenimiento">Mantenimiento</SelectItem>
