@@ -1,3 +1,6 @@
+"use client";
+
+import { useState } from "react";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -19,11 +22,27 @@ type EquipoFormProps = {
   submitLabel: string;
 };
 
+function preventBlankValue(
+  e: React.FormEvent<HTMLInputElement | HTMLTextAreaElement>
+) {
+  const target = e.currentTarget;
+  if (target.value !== "" && target.value.trim() === "") {
+    target.setCustomValidity("Este campo no puede contener solo espacios en blanco");
+  } else {
+    target.setCustomValidity("");
+  }
+}
+
 export default function EquipoForm({
   action,
   defaultValues,
   submitLabel,
 }: EquipoFormProps) {
+  const [status, setStatus] = useState(defaultValues?.status ?? "Disponible");
+
+  const isAsignado = status === "Asignado";
+  const isBaja = status === "Baja";
+
   return (
     <div className="max-w-2xl">
       <div className="mb-6 border-b border-slate-200 pb-4">
@@ -42,6 +61,7 @@ export default function EquipoForm({
             id="serial_number"
             name="serial_number"
             defaultValue={defaultValues?.serial_number}
+            onInput={preventBlankValue}
             required
           />
         </div>
@@ -53,6 +73,7 @@ export default function EquipoForm({
               id="brand"
               name="brand"
               defaultValue={defaultValues?.brand}
+              onInput={preventBlankValue}
               required
             />
           </div>
@@ -62,6 +83,7 @@ export default function EquipoForm({
               id="model"
               name="model"
               defaultValue={defaultValues?.model}
+              onInput={preventBlankValue}
               required
             />
           </div>
@@ -75,7 +97,7 @@ export default function EquipoForm({
             </SelectTrigger>
             <SelectContent className="bg-white z-50 shadow-lg">
               <SelectItem value="Laptop">Laptop</SelectItem>
-              <SelectItem value="Desktop">Desktop</SelectItem>
+              <SelectItem value="PC">PC</SelectItem>
               <SelectItem value="Monitor">Monitor</SelectItem>
               <SelectItem value="Impresora">Impresora</SelectItem>
               <SelectItem value="Otro">Otro</SelectItem>
@@ -83,32 +105,9 @@ export default function EquipoForm({
           </Select>
         </div>
 
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          <div className="space-y-2">
-            <Label htmlFor="area">Área</Label>
-            <Input
-              id="area"
-              name="area"
-              defaultValue={defaultValues?.area ?? ""}
-            />
-          </div>
-          <div className="space-y-2">
-            <Label htmlFor="assigned_to">Asignado a</Label>
-            <Input
-              id="assigned_to"
-              name="assigned_to"
-              defaultValue={defaultValues?.assigned_to ?? ""}
-            />
-          </div>
-        </div>
-
         <div className="space-y-2">
           <Label htmlFor="status">Estado *</Label>
-          <Select
-            name="status"
-            required
-            defaultValue={defaultValues?.status ?? "Disponible"}
-          >
+          <Select name="status" required value={status} onValueChange={setStatus}>
             <SelectTrigger id="status" className="w-full bg-white">
               <SelectValue placeholder="Selecciona un estado" />
             </SelectTrigger>
@@ -121,21 +120,54 @@ export default function EquipoForm({
           </Select>
         </div>
 
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div className="space-y-2">
+            <Label htmlFor="assigned_to">
+              Asignado a {isAsignado && "*"}
+            </Label>
+            <Input
+              id="assigned_to"
+              name="assigned_to"
+              defaultValue={defaultValues?.assigned_to ?? ""}
+              onInput={preventBlankValue}
+              required={isAsignado}
+            />
+          </div>
+          <div className="space-y-2">
+            <Label htmlFor="area">
+              Área {isAsignado && "*"}
+            </Label>
+            <Input
+              id="area"
+              name="area"
+              defaultValue={defaultValues?.area ?? ""}
+              onInput={preventBlankValue}
+              required={isAsignado}
+            />
+          </div>
+        </div>
+
         <div className="space-y-2">
           <Label htmlFor="accessories">Accesorios</Label>
           <Input
             id="accessories"
             name="accessories"
             defaultValue={defaultValues?.accessories ?? ""}
+            onInput={preventBlankValue}
           />
         </div>
 
         <div className="space-y-2">
-          <Label htmlFor="comment">Comentario</Label>
+          <Label htmlFor="comment">
+            {isBaja ? "Motivo *" : "Comentario"}
+          </Label>
           <Textarea
             id="comment"
             name="comment"
             defaultValue={defaultValues?.comment ?? ""}
+            onInput={preventBlankValue}
+            required={isBaja}
+            placeholder={isBaja ? "Indica el motivo de la baja" : undefined}
             rows={3}
           />
         </div>
