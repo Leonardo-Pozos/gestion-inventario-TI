@@ -79,7 +79,7 @@ export default function EquipoActions({ id }: { id: string }) {
           }
         />
 
-        <AlertDialogContent>
+        <AlertDialogContent className="bg-white">
           <AlertDialogHeader>
             <AlertDialogTitle>¿Eliminar este equipo?</AlertDialogTitle>
             <AlertDialogDescription>
@@ -91,7 +91,7 @@ export default function EquipoActions({ id }: { id: string }) {
             <AlertDialogCancel className="cursor-pointer">Cancelar</AlertDialogCancel>
             <AlertDialogAction
               onClick={handleDelete}
-              className="bg-red-500 hover:bg-red-700 focus:ring-red-600 cursor-pointer"
+              className="bg-red-500 hover:bg-red-700 focus:ring-red-600 cursor-pointer text-white"
             >
               Eliminar
             </AlertDialogAction>

@@ -52,8 +52,10 @@ export function validarEquipo(data: EquipoData): string | null {
     if (!data.area) return "El campo 'Área' es obligatorio cuando el estado es Asignado";
   }
 
-  if (data.status === "Baja" && !data.comment) {
-    return "El motivo es obligatorio cuando el estado es Baja";
+  if ((data.status === "Mantenimiento" || data.status === "Baja") && !data.comment) {
+    return data.status === "Baja"
+      ? "El motivo es obligatorio cuando el estado es Baja"
+      : "La descripción es obligatoria cuando el estado es Mantenimiento";
   }
 
   return null; // null = sin errores

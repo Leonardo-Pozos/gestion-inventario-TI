@@ -40,14 +40,34 @@ export default function EquipoForm({
 }: EquipoFormProps) {
   const [status, setStatus] = useState(defaultValues?.status ?? "Disponible");
 
+  function handleStatusChange(value: string | null) {
+    if (value) {
+      setStatus(value);
+    }
+  }
+  
   const isAsignado = status === "Asignado";
+  const isMantenimiento = status === "Mantenimiento";
   const isBaja = status === "Baja";
+
+  // El comentario es obligatorio en Mantenimiento y en Baja
+  const comentarioObligatorio = isMantenimiento || isBaja;
+
+  // Etiqueta dinámica del textarea según el estado
+  const comentarioLabel = isBaja
+    ? "Motivo"
+    : isMantenimiento
+      ? "Descripción"
+      : "Comentario";
 
   return (
     <div className="max-w-2xl">
       <div className="mb-6 border-b border-slate-200 pb-4">
+        <h2 className="text-base font-semibold text-slate-900">
+          Datos del equipo
+        </h2>
         <p className="mt-1 text-sm text-slate-500">
-          Los campos marcados con * son obligatorios
+          Los campos marcados with * son obligatorios
         </p>
       </div>
 
@@ -94,7 +114,7 @@ export default function EquipoForm({
             </SelectTrigger>
             <SelectContent className="bg-white z-50 shadow-lg">
               <SelectItem value="Laptop">Laptop</SelectItem>
-              <SelectItem value="PC">PC</SelectItem>
+              <SelectItem value="Desktop">Desktop</SelectItem>
               <SelectItem value="Monitor">Monitor</SelectItem>
               <SelectItem value="Impresora">Impresora</SelectItem>
               <SelectItem value="Otro">Otro</SelectItem>
@@ -108,12 +128,9 @@ export default function EquipoForm({
             name="status"
             required
             value={status}
-            onValueChange={(value) => {
-              if (value !== null) {
-                setStatus(value);
-              }
-            }}
-          >            <SelectTrigger id="status" className="w-full bg-white">
+            onValueChange={handleStatusChange}
+          >
+            <SelectTrigger id="status" className="w-full bg-white">
               <SelectValue placeholder="Selecciona un estado" />
             </SelectTrigger>
             <SelectContent className="bg-white z-50 shadow-lg">
@@ -125,32 +142,31 @@ export default function EquipoForm({
           </Select>
         </div>
 
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          <div className="space-y-2">
-            <Label htmlFor="assigned_to">
-              Asignado a {isAsignado && "*"}
-            </Label>
-            <Input
-              id="assigned_to"
-              name="assigned_to"
-              defaultValue={defaultValues?.assigned_to ?? ""}
-              onInput={preventBlankValue}
-              required={isAsignado}
-            />
+        {/* Asignado a / Área: solo se muestran si el estado es "Asignado" */}
+        {isAsignado && (
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div className="space-y-2">
+              <Label htmlFor="assigned_to">Asignado a *</Label>
+              <Input
+                id="assigned_to"
+                name="assigned_to"
+                defaultValue={defaultValues?.assigned_to ?? ""}
+                onInput={preventBlankValue}
+                required
+              />
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="area">Área *</Label>
+              <Input
+                id="area"
+                name="area"
+                defaultValue={defaultValues?.area ?? ""}
+                onInput={preventBlankValue}
+                required
+              />
+            </div>
           </div>
-          <div className="space-y-2">
-            <Label htmlFor="area">
-              Área {isAsignado && "*"}
-            </Label>
-            <Input
-              id="area"
-              name="area"
-              defaultValue={defaultValues?.area ?? ""}
-              onInput={preventBlankValue}
-              required={isAsignado}
-            />
-          </div>
-        </div>
+        )}
 
         <div className="space-y-2">
           <Label htmlFor="accessories">Accesorios</Label>
@@ -164,14 +180,14 @@ export default function EquipoForm({
 
         <div className="space-y-2">
           <Label htmlFor="comment">
-            {isBaja ? "Motivo *" : "Comentario"}
+            {comentarioLabel} {comentarioObligatorio && "*"}
           </Label>
           <Textarea
             id="comment"
             name="comment"
             defaultValue={defaultValues?.comment ?? ""}
             onInput={preventBlankValue}
-            required={isBaja}
+            required={comentarioObligatorio}
             placeholder={isBaja ? "Indica el motivo de la baja" : undefined}
             rows={3}
           />
