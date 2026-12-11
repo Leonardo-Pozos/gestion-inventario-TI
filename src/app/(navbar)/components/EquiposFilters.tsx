@@ -62,8 +62,14 @@ export default function EquiposFilters({
 
         {/* Selectores y acción de limpiar */}
         <div className="flex flex-wrap items-center gap-2 sm:flex-nowrap">
-          <Select value={tipo} onValueChange={onTipoChange}>
-            <SelectTrigger className="h-9 w-full border-slate-200 bg-slate-50/60 text-sm text-slate-700 hover:bg-slate-100/70 focus:ring-1 focus:ring-[#0f2354] sm:w-[165px]">
+          <Select
+            value={tipo}
+            onValueChange={(value) => {
+              if (value !== null) {
+                onTipoChange(value);
+              }
+            }}
+          >            <SelectTrigger className="h-9 w-full border-slate-200 bg-slate-50/60 text-sm text-slate-700 hover:bg-slate-100/70 focus:ring-1 focus:ring-[#0f2354] sm:w-[165px]">
               <div className="flex items-center gap-2 truncate">
                 <Layers className="h-3.5 w-3.5 shrink-0 text-[#0f2354]/75" />
                 <span className="truncate">
@@ -84,8 +90,14 @@ export default function EquiposFilters({
             </SelectContent>
           </Select>
 
-          <Select value={estado} onValueChange={onEstadoChange}>
-            <SelectTrigger className="h-9 w-full border-slate-200 bg-slate-50/60 text-sm text-slate-700 hover:bg-slate-100/70 focus:ring-1 focus:ring-[#0f2354] sm:w-[175px]">
+          <Select
+            value={estado}
+            onValueChange={(value) => {
+              if (value !== null) {
+                onEstadoChange(value);
+              }
+            }}
+          >            <SelectTrigger className="h-9 w-full border-slate-200 bg-slate-50/60 text-sm text-slate-700 hover:bg-slate-100/70 focus:ring-1 focus:ring-[#0f2354] sm:w-[175px]">
               <div className="flex items-center gap-2 truncate">
                 <Filter className="h-3.5 w-3.5 shrink-0 text-[#0f2354]/75" />
                 <span className="truncate">

@@ -104,8 +104,16 @@ export default function EquipoForm({
 
         <div className="space-y-2">
           <Label htmlFor="status">Estado *</Label>
-          <Select name="status" required value={status} onValueChange={setStatus}>
-            <SelectTrigger id="status" className="w-full bg-white">
+          <Select
+            name="status"
+            required
+            value={status}
+            onValueChange={(value) => {
+              if (value !== null) {
+                setStatus(value);
+              }
+            }}
+          >            <SelectTrigger id="status" className="w-full bg-white">
               <SelectValue placeholder="Selecciona un estado" />
             </SelectTrigger>
             <SelectContent className="bg-white z-50 shadow-lg">
