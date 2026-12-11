@@ -13,6 +13,7 @@ import { Badge } from "@/components/ui/badge";
 import { Equipo } from "@/types/equipo";
 import EquipoActions from "./EquipoActions";
 import EquiposFilters from "./EquiposFilters";
+import EquiposPagination from "./Pagination";
 
 const statusStyles: Record<string, string> = {
   asignado: "bg-green-100 text-green-700 hover:bg-green-100",
@@ -55,6 +56,8 @@ export default function EquiposTable({ equipos }: { equipos: Equipo[] }) {
   const [search, setSearch] = useState("");
   const [tipo, setTipo] = useState("todos");
   const [estado, setEstado] = useState("todos");
+  const [currentPage, setCurrentPage] = useState(1);
+  const [pageSize, setPageSize] = useState(15);
 
   const tipos = useMemo(
     () => Array.from(new Set(equipos.map((e) => e.type).filter(Boolean))) as string[],
@@ -81,6 +84,15 @@ export default function EquiposTable({ equipos }: { equipos: Equipo[] }) {
       return matchesSearch && matchesTipo && matchesEstado;
     });
   }, [equipos, search, tipo, estado]);
+
+  useMemo(() => {
+    setCurrentPage(1);
+  }, [search, tipo, estado]);
+
+  const paginatedEquipos = useMemo(() => {
+    const startIdx = (currentPage - 1) * pageSize;
+    return filteredEquipos.slice(startIdx, startIdx + pageSize);
+  }, [filteredEquipos, currentPage, pageSize]);
 
   const hasActiveFilters = search !== "" || tipo !== "todos" || estado !== "todos";
 
@@ -119,12 +131,12 @@ export default function EquiposTable({ equipos }: { equipos: Equipo[] }) {
         <>
           {/* Vista de tarjetas para celular (< md) */}
           <div className="flex flex-col gap-3 md:hidden">
-            {filteredEquipos.map((equipo) => (
+            {paginatedEquipos.map((equipo) => (
               <div
                 key={equipo.id}
                 className="rounded-xl border border-slate-200 bg-white p-4 shadow-xs"
               >
-                <div className="flex items-start justify-between gap-2 border-b border-slate-100 pb-3">
+                <div className="flex items-start justify-between gap-2 border-b border-slate-100 pb-2">
                   <div className="min-w-0">
                     <span className="text-xs font-semibold uppercase tracking-wide text-blue-950">
                       {equipo.type}
@@ -144,7 +156,7 @@ export default function EquiposTable({ equipos }: { equipos: Equipo[] }) {
                   </Badge>
                 </div>
 
-                <dl className="mt-3 grid grid-cols-2 gap-x-3 gap-y-2 text-xs">
+                <dl className="mt-2 grid grid-cols-2 gap-x-3 gap-y-2 text-xs">
                   <div>
                     <dt className="text-slate-400">Asignado a</dt>
                     <dd className="truncate font-medium text-slate-700">
@@ -183,7 +195,7 @@ export default function EquiposTable({ equipos }: { equipos: Equipo[] }) {
                   </div>
                 </dl>
 
-                <div className="mt-3 flex items-center justify-end border-t border-slate-100 pt-2.5">
+                <div className="mt-1 flex items-center justify-end border-t border-slate-100 pt-2">
                   <EquipoActions id={equipo.id} />
                 </div>
               </div>
@@ -207,7 +219,7 @@ export default function EquiposTable({ equipos }: { equipos: Equipo[] }) {
                   </TableRow>
                 </TableHeader>
                 <TableBody>
-                  {filteredEquipos.map((equipo) => (
+                  {paginatedEquipos.map((equipo) => (
                     <TableRow
                       key={equipo.id}
                       className="text-center hover:bg-slate-50"
@@ -259,6 +271,13 @@ export default function EquiposTable({ equipos }: { equipos: Equipo[] }) {
               </Table>
             </div>
           </div>
+          <EquiposPagination
+            currentPage={currentPage}
+            pageSize={pageSize}
+            totalItems={filteredEquipos.length}
+            onPageChange={setCurrentPage}
+            onPageSizeChange={setPageSize}
+          />
         </>
       )}
     </>
