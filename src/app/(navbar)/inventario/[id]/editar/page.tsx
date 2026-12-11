@@ -25,9 +25,9 @@ export default async function EditarEquipoPage({
   const actualizarConId = actualizarEquipo.bind(null, equipo.id);
 
   return (
-    <div className="p-6">
-      <div className="mb-6">
-        <h1 className="text-2xl font-bold text-slate-900">Editar Equipo</h1>
+    <div className="p-4">
+      <div className="mb-2">
+        <h1 className="text-2xl font-bold text-slate-900 mb-2">Editar Equipo</h1>
         <p className="text-sm text-slate-500">
           N° de serie: {equipo.serial_number}
         </p>

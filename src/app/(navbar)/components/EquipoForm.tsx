@@ -46,9 +46,6 @@ export default function EquipoForm({
   return (
     <div className="max-w-2xl">
       <div className="mb-6 border-b border-slate-200 pb-4">
-        <h2 className="text-base font-semibold text-slate-900">
-          Datos del equipo
-        </h2>
         <p className="mt-1 text-sm text-slate-500">
           Los campos marcados con * son obligatorios
         </p>
