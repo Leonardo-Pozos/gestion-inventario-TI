@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
+import { Checkbox } from "@/components/ui/checkbox";
 import {
   Select,
   SelectContent,
@@ -22,6 +23,8 @@ type EquipoFormProps = {
   submitLabel: string;
 };
 
+const ACCESORIOS_OPCIONES = ["Mouse", "Teclado", "Cargador"];
+
 function preventBlankValue(
   e: React.FormEvent<HTMLInputElement | HTMLTextAreaElement>
 ) {
@@ -33,32 +36,47 @@ function preventBlankValue(
   }
 }
 
+// "Mouse, Teclado" -> ["Mouse", "Teclado"], ignorando espacios/entradas vacías
+function parseAccesorios(value?: string | null): string[] {
+  if (!value) return [];
+  return value
+    .split(",")
+    .map((v) => v.trim())
+    .filter(Boolean);
+}
+
 export default function EquipoForm({
   action,
   defaultValues,
   submitLabel,
 }: EquipoFormProps) {
   const [status, setStatus] = useState(defaultValues?.status ?? "Disponible");
+  const [accesorios, setAccesorios] = useState<string[]>(
+    parseAccesorios(defaultValues?.accessories)
+  );
+
+  const isAsignado = status === "Asignado";
+  const isMantenimiento = status === "Mantenimiento";
+  const isBaja = status === "Baja";
+
+  const comentarioObligatorio = isMantenimiento || isBaja;
+  const comentarioLabel = isBaja
+    ? "Motivo"
+    : isMantenimiento
+    ? "Descripción"
+    : "Comentario";
 
   function handleStatusChange(value: string | null) {
     if (value) {
       setStatus(value);
     }
   }
-  
-  const isAsignado = status === "Asignado";
-  const isMantenimiento = status === "Mantenimiento";
-  const isBaja = status === "Baja";
 
-  // El comentario es obligatorio en Mantenimiento y en Baja
-  const comentarioObligatorio = isMantenimiento || isBaja;
-
-  // Etiqueta dinámica del textarea según el estado
-  const comentarioLabel = isBaja
-    ? "Motivo"
-    : isMantenimiento
-      ? "Descripción"
-      : "Comentario";
+  function toggleAccesorio(opcion: string, checked: boolean) {
+    setAccesorios((prev) =>
+      checked ? [...prev, opcion] : prev.filter((a) => a !== opcion)
+    );
+  }
 
   return (
     <div className="max-w-2xl">
@@ -67,7 +85,7 @@ export default function EquipoForm({
           Datos del equipo
         </h2>
         <p className="mt-1 text-sm text-slate-500">
-          Los campos marcados with * son obligatorios
+          Los campos marcados con * son obligatorios
         </p>
       </div>
 
@@ -142,7 +160,6 @@ export default function EquipoForm({
           </Select>
         </div>
 
-        {/* Asignado a / Área: solo se muestran si el estado es "Asignado" */}
         {isAsignado && (
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div className="space-y-2">
@@ -169,13 +186,28 @@ export default function EquipoForm({
         )}
 
         <div className="space-y-2">
-          <Label htmlFor="accessories">Accesorios</Label>
-          <Input
-            id="accessories"
-            name="accessories"
-            defaultValue={defaultValues?.accessories ?? ""}
-            onInput={preventBlankValue}
-          />
+          <Label>Accesorios</Label>
+          <div className="flex flex-wrap gap-4 rounded-md border border-slate-200 bg-white px-3 py-3">
+            {ACCESORIOS_OPCIONES.map((opcion) => (
+              <div key={opcion} className="flex items-center gap-2">
+                <Checkbox
+                  id={`accessory-${opcion}`}
+                  checked={accesorios.includes(opcion)}
+                  onCheckedChange={(checked) =>
+                    toggleAccesorio(opcion, checked === true)
+                  }
+                />
+                <Label
+                  htmlFor={`accessory-${opcion}`}
+                  className="font-normal text-slate-700"
+                >
+                  {opcion}
+                </Label>
+              </div>
+            ))}
+          </div>
+          {/* Valor real que recibe el action, ya unido con ", " */}
+          <input type="hidden" name="accessories" value={accesorios.join(", ")} />
         </div>
 
         <div className="space-y-2">
