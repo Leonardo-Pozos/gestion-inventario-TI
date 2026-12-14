@@ -14,6 +14,7 @@ import { Equipo } from "@/types/equipo";
 import EquipoActions from "./EquipoActions";
 import EquiposFilters from "./EquiposFilters";
 import EquiposPagination from "./Pagination";
+import Link from "next/link";
 
 const statusStyles: Record<string, string> = {
   asignado: "bg-green-100 text-green-700 hover:bg-green-100",
@@ -35,6 +36,7 @@ const columns = [
   "Fecha de Actualización",
   "Comentario",
   "Acciones",
+  "Historial"
 ];
 
 function formatFecha(fecha: string | null) {
@@ -195,7 +197,13 @@ export default function EquiposTable({ equipos }: { equipos: Equipo[] }) {
                   </div>
                 </dl>
 
-                <div className="mt-1 flex items-center justify-end border-t border-slate-100 pt-2">
+                <div className="mt-1 flex items-center justify-between border-t border-slate-100 pt-2">
+                  <Link
+                    href={`/inventario/${equipo.id}/historial`}
+                    className="text-xs font-medium text-blue-700 hover:underline"
+                  >
+                    Ver historial
+                  </Link>
                   <EquipoActions id={equipo.id} />
                 </div>
               </div>
@@ -264,6 +272,14 @@ export default function EquiposTable({ equipos }: { equipos: Equipo[] }) {
                       </TableCell>
                       <TableCell>
                         <EquipoActions id={equipo.id} />
+                      </TableCell>
+                      <TableCell>
+                        <Link
+                          href={`/inventario/${equipo.id}/historial`}
+                          className="text-sm font-medium text-blue-700 hover:underline"
+                        >
+                          Ver historial
+                        </Link>
                       </TableCell>
                     </TableRow>
                   ))}
