@@ -71,7 +71,7 @@ export default function EquipoActions({ equipo }: { equipo: Equipo }) {
               variant="ghost"
               size="icon"
               disabled={isPending}
-              className="h-8 w-8 hover:bg-red-50"
+              className="h-8 w-8 hover:bg-red-50 cursor-pointer"
             >
               {isPending ? (
                 <Loader2 className="h-4 w-4 animate-spin text-red-600" />

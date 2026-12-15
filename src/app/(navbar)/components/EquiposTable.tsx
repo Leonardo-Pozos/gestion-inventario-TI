@@ -33,7 +33,6 @@ const columns = [
   "Estado",
   "Asignado a",
   "Área",
-  "Accesorios",
   "Actualización",
   "Acciones",
   "Historial"
@@ -163,12 +162,6 @@ export default function EquiposTable({ equipos }: { equipos: Equipo[] }) {
                     </dd>
                   </div>
                   <div>
-                    <dt className="text-slate-400">Accesorios</dt>
-                    <dd className="truncate text-slate-700">
-                      {equipo.accessories ?? "—"}
-                    </dd>
-                  </div>
-                  <div>
                     <dt className="text-slate-400">Registro</dt>
                     <dd className="text-slate-700">
                       {formatFecha(equipo.created_at)}
@@ -245,9 +238,6 @@ export default function EquiposTable({ equipos }: { equipos: Equipo[] }) {
                       </TableCell>
                       <TableCell className="text-slate-600">
                         {equipo.area ?? "—"}
-                      </TableCell>
-                      <TableCell className="max-w-[100px] truncate text-slate-600">
-                        {equipo.accessories ?? "—"}
                       </TableCell>
                       <TableCell className="max-w-[160px] truncate text-slate-600">
                         {formatFecha(equipo.updated_at)}
