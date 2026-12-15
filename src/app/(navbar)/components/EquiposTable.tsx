@@ -15,6 +15,7 @@ import EquipoActions from "./EquipoActions";
 import EquiposFilters from "./EquiposFilters";
 import EquiposPagination from "./Pagination";
 import Link from "next/link";
+import { formatFecha } from "@/app/utils/dateformat";
 
 const statusStyles: Record<string, string> = {
   asignado: "bg-green-100 text-green-700 hover:bg-green-100",
@@ -24,7 +25,7 @@ const statusStyles: Record<string, string> = {
 };
 
 const columns = [
-  "Fecha de Registro",
+  "Registro",
   "Tipo",
   "N° Serie",
   "Marca",
@@ -33,20 +34,10 @@ const columns = [
   "Asignado a",
   "Área",
   "Accesorios",
-  "Fecha de Actualización",
-  "Comentario",
+  "Actualización",
   "Acciones",
   "Historial"
 ];
-
-function formatFecha(fecha: string | null) {
-  if (!fecha) return "-";
-  return new Date(fecha).toLocaleDateString("es-MX", {
-    year: "numeric",
-    month: "short",
-    day: "numeric",
-  });
-}
 
 function getStatusBadgeClass(status?: string | null) {
   return (
@@ -189,12 +180,6 @@ export default function EquiposTable({ equipos }: { equipos: Equipo[] }) {
                       {formatFecha(equipo.updated_at)}
                     </dd>
                   </div>
-                  <div className="col-span-2">
-                    <dt className="text-slate-400">Comentario</dt>
-                    <dd className="line-clamp-2 text-slate-700">
-                      {equipo.comment ?? "—"}
-                    </dd>
-                  </div>
                 </dl>
 
                 <div className="mt-1 flex items-center justify-between border-t border-slate-100 pt-2">
@@ -204,7 +189,7 @@ export default function EquiposTable({ equipos }: { equipos: Equipo[] }) {
                   >
                     Ver historial
                   </Link>
-                  <EquipoActions id={equipo.id} />
+                  <EquipoActions equipo={equipo} />
                 </div>
               </div>
             ))}
@@ -238,13 +223,13 @@ export default function EquiposTable({ equipos }: { equipos: Equipo[] }) {
                       <TableCell className="text-slate-600">
                         {equipo.type}
                       </TableCell>
-                      <TableCell className="font-mono text-xs text-slate-600">
+                      <TableCell className="text-xs text-slate-600">
                         {equipo.serial_number}
                       </TableCell>
                       <TableCell className="text-slate-600">
                         {equipo.brand}
                       </TableCell>
-                      <TableCell className="text-slate-600">
+                      <TableCell className="max-w-[100px] truncate text-slate-600">
                         {equipo.model}
                       </TableCell>
                       <TableCell>
@@ -261,17 +246,14 @@ export default function EquiposTable({ equipos }: { equipos: Equipo[] }) {
                       <TableCell className="text-slate-600">
                         {equipo.area ?? "—"}
                       </TableCell>
-                      <TableCell className="max-w-[160px] truncate text-slate-600">
+                      <TableCell className="max-w-[100px] truncate text-slate-600">
                         {equipo.accessories ?? "—"}
                       </TableCell>
                       <TableCell className="max-w-[160px] truncate text-slate-600">
                         {formatFecha(equipo.updated_at)}
                       </TableCell>
-                      <TableCell className="max-w-[160px] truncate text-slate-600">
-                        {equipo.comment ?? "—"}
-                      </TableCell>
                       <TableCell>
-                        <EquipoActions id={equipo.id} />
+                        <EquipoActions equipo={equipo} />
                       </TableCell>
                       <TableCell>
                         <Link

@@ -16,6 +16,7 @@ import type { Equipo } from "@/types/equipo";
 import SubmitButton from "./SubmitButton";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
+import { parseAccesorios } from "@/lib/validations/equipo";
 
 type EquipoFormProps = {
   action: (formData: FormData) => void;
@@ -34,15 +35,6 @@ function preventBlankValue(
   } else {
     target.setCustomValidity("");
   }
-}
-
-// "Mouse, Teclado" -> ["Mouse", "Teclado"], ignorando espacios/entradas vacías
-function parseAccesorios(value?: string | null): string[] {
-  if (!value) return [];
-  return value
-    .split(",")
-    .map((v) => v.trim())
-    .filter(Boolean);
 }
 
 export default function EquipoForm({

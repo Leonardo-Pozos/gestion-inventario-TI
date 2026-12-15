@@ -60,3 +60,8 @@ export function validarEquipo(data: EquipoData): string | null {
 
   return null; // null = sin errores
 }
+
+export function parseAccesorios(value?: string | null): string[] {
+  if (!value) return [];
+  return value.split(",").map((v) => v.trim()).filter(Boolean);
+}

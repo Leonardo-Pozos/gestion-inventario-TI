@@ -22,14 +22,16 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 import { eliminarEquipo } from "../inventario/actions";
+import { Equipo } from "@/types/equipo";
+import { EquipoDetailsDialog } from "./EquipoDetailsDialog";
 
-export default function EquipoActions({ id }: { id: string }) {
+export default function EquipoActions({ equipo }: { equipo: Equipo }) {
   const [isPending, startTransition] = useTransition();
 
   const handleDelete = () => {
     startTransition(async () => {
       try {
-        await eliminarEquipo(id);
+        await eliminarEquipo(equipo.id);
         toast.success("Equipo eliminado correctamente");
       } catch (error) {
         toast.error("No se pudo eliminar el equipo", {
@@ -43,7 +45,8 @@ export default function EquipoActions({ id }: { id: string }) {
   };
 
   return (
-    <div className="flex items-center gap-1">
+    <div className="flex items-center">
+      <EquipoDetailsDialog equipo={equipo}/>
       <Tooltip>
         <TooltipTrigger
           render={
@@ -52,7 +55,7 @@ export default function EquipoActions({ id }: { id: string }) {
               size="icon"
               className="h-8 w-8"
               nativeButton={false}
-              render={<Link href={`/inventario/${id}/editar`} />}
+              render={<Link href={`/inventario/${equipo.id}/editar`} />}
             >
               <Pencil className="h-4 w-4 text-slate-600" />
             </Button>
