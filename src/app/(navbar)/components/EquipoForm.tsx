@@ -25,6 +25,7 @@ type EquipoFormProps = {
 };
 
 const ACCESORIOS_OPCIONES = ["Mouse", "Teclado", "Cargador"];
+const TIPOS_SIN_ACCESORIOS = ["Monitor", "Impresora"];
 
 function preventBlankValue(
   e: React.FormEvent<HTMLInputElement | HTMLTextAreaElement>
@@ -42,6 +43,7 @@ export default function EquipoForm({
   defaultValues,
   submitLabel,
 }: EquipoFormProps) {
+  const [tipo, setTipo] = useState(defaultValues?.type ?? "");
   const [status, setStatus] = useState(defaultValues?.status ?? "Disponible");
   const [accesorios, setAccesorios] = useState<string[]>(
     parseAccesorios(defaultValues?.accessories)
@@ -50,13 +52,24 @@ export default function EquipoForm({
   const isAsignado = status === "Asignado";
   const isMantenimiento = status === "Mantenimiento";
   const isBaja = status === "Baja";
-
+  const accesoriosBloqueados = TIPOS_SIN_ACCESORIOS.includes(tipo);
+  const isEditing = Boolean(defaultValues);
   const comentarioObligatorio = isMantenimiento || isBaja;
   const comentarioLabel = isBaja
     ? "Motivo"
     : isMantenimiento
-    ? "Descripción"
-    : "Comentario";
+      ? "Descripción"
+      : "Comentario";
+
+  function handleTipoChange(value: string | null) {
+    if (!value) return;
+    setTipo(value);
+
+    // Si el nuevo tipo no admite accesorios, limpiamos lo ya seleccionado
+    if (TIPOS_SIN_ACCESORIOS.includes(value)) {
+      setAccesorios([]);
+    }
+  }
 
   function handleStatusChange(value: string | null) {
     if (value) {
@@ -118,18 +131,28 @@ export default function EquipoForm({
 
         <div className="space-y-2">
           <Label htmlFor="type">Tipo *</Label>
-          <Select name="type" required defaultValue={defaultValues?.type}>
-            <SelectTrigger id="type" className="w-full bg-white">
+          <Select
+            name="type"
+            required
+            value={tipo}
+            onValueChange={handleTipoChange}
+            disabled={isEditing}
+          >
+            <SelectTrigger id="type" className="w-full bg-white disabled:opacity-60 disabled:cursor-not-allowed">
               <SelectValue placeholder="Selecciona un tipo" />
             </SelectTrigger>
             <SelectContent className="bg-white z-50 shadow-lg">
               <SelectItem value="Laptop">Laptop</SelectItem>
-              <SelectItem value="Desktop">Desktop</SelectItem>
+              <SelectItem value="PC">PC</SelectItem>
               <SelectItem value="Monitor">Monitor</SelectItem>
               <SelectItem value="Impresora">Impresora</SelectItem>
-              <SelectItem value="Otro">Otro</SelectItem>
             </SelectContent>
           </Select>
+          {isEditing && (
+            <p className="text-xs text-slate-400">
+              El tipo no se puede modificar una vez creado el equipo.
+            </p>
+          )}
         </div>
 
         <div className="space-y-2">
@@ -185,20 +208,24 @@ export default function EquipoForm({
                 <Checkbox
                   id={`accessory-${opcion}`}
                   checked={accesorios.includes(opcion)}
+                  disabled={accesoriosBloqueados}
                   onCheckedChange={(checked) =>
                     toggleAccesorio(opcion, checked === true)
                   }
                 />
                 <Label
                   htmlFor={`accessory-${opcion}`}
-                  className="font-normal text-slate-700"
+                  className={
+                    accesoriosBloqueados
+                      ? "font-normal text-slate-400"
+                      : "font-normal text-slate-700"
+                  }
                 >
                   {opcion}
                 </Label>
               </div>
             ))}
           </div>
-          {/* Valor real que recibe el action, ya unido con ", " */}
           <input type="hidden" name="accessories" value={accesorios.join(", ")} />
         </div>
 

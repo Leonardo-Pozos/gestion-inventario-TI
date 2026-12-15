@@ -46,9 +46,11 @@ export async function actualizarEquipo(id: string, formData: FormData) {
 
   const supabase = await createClient();
 
+  const { type, ...datosActualizables } = data;
+
   const { error } = await supabase
     .from("equipos")
-    .update({ ...data, updated_at: new Date().toISOString() })
+    .update({ ...datosActualizables, updated_at: new Date().toISOString() })
     .eq("id", id);
 
   if (error) {

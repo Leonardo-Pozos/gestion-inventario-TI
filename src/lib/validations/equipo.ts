@@ -11,7 +11,7 @@ type EquipoData = {
 };
 
 const ESTADOS_VALIDOS = ["Disponible", "Asignado", "Mantenimiento", "Baja"];
-const TIPOS_VALIDOS = ["Laptop", "PC", "Monitor", "Impresora", "Otro"];
+const TIPOS_VALIDOS = ["Laptop", "PC", "Monitor", "Impresora"];
 
 // Convierte "" o "   " en null; recorta espacios en el resto
 function limpiar(value: FormDataEntryValue | null): string | null {
@@ -56,6 +56,13 @@ export function validarEquipo(data: EquipoData): string | null {
     return data.status === "Baja"
       ? "El motivo es obligatorio cuando el estado es Baja"
       : "La descripción es obligatoria cuando el estado es Mantenimiento";
+  }
+
+  if (
+    (data.type === "Monitor" || data.type === "Impresora") &&
+    data.accessories
+  ) {
+    return `Los equipos de tipo ${data.type} no admiten accesorios`;
   }
 
   return null; // null = sin errores
