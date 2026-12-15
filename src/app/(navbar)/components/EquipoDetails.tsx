@@ -2,6 +2,7 @@ import { formatFecha } from "@/app/utils/dateformat";
 import { parseAccesorios } from "@/lib/validations/equipo";
 import { Equipo } from "@/types/equipo";
 import React from "react";
+import { GenerarResponsivaButton } from "./GenerarResponsivaButton";
 
 type EquipoStatus = "Disponible" | "Asignado" | "Mantenimiento" | "Baja" | string;
 
@@ -77,8 +78,8 @@ export function EquipoDetails({ equipo }: { equipo: Equipo }) {
     equipo.status === "Baja"
       ? "Motivo de baja"
       : equipo.status === "Mantenimiento"
-      ? "Descripción del mantenimiento"
-      : "Comentario";
+        ? "Descripción del mantenimiento"
+        : "Comentario";
 
   return (
     <div className="overflow-hidden rounded-xl border border-slate-200/90 bg-white shadow-xs">
@@ -152,6 +153,9 @@ export function EquipoDetails({ equipo }: { equipo: Equipo }) {
               </dd>
             </div>
           )}
+          <div className=" p-3.5 text-center">
+            <GenerarResponsivaButton equipo={equipo} />
+          </div>
         </div>
       </div>
     </div>

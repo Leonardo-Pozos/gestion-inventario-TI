@@ -45,7 +45,7 @@ export default function EquipoActions({ equipo }: { equipo: Equipo }) {
   };
 
   return (
-    <div className="flex items-center">
+    <div>
       <EquipoDetailsDialog equipo={equipo}/>
       <Tooltip>
         <TooltipTrigger
