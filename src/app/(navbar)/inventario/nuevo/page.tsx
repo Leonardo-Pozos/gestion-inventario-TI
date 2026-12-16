@@ -1,4 +1,4 @@
-import EquipoForm from "../../components/EquipoForm";
+import EquipoForm from "../../../../features/equipos/components/EquipoForm";
 import { crearEquipo } from "../actions";
 
 export default function NuevoEquipoPage() {

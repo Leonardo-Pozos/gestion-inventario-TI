@@ -13,7 +13,7 @@ import { Badge } from "@/components/ui/badge";
 import { Equipo } from "@/types/equipo";
 import EquipoActions from "./EquipoActions";
 import EquiposFilters from "./EquiposFilters";
-import EquiposPagination from "./Pagination";
+import EquiposPagination from "../../../components/shared/Pagination";
 import Link from "next/link";
 import { formatFecha } from "@/app/utils/dateformat";
 

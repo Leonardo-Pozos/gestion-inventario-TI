@@ -2,7 +2,7 @@ import { createClient } from "@/lib/supabase/server";
 import { Equipo } from "@/types/equipo";
 import { actualizarEquipo } from "../../actions";
 import { notFound } from "next/navigation";
-import EquipoForm from "@/app/(navbar)/components/EquipoForm";
+import EquipoForm from "@/features/equipos/components/EquipoForm";
 
 export default async function EditarEquipoPage({
   params,

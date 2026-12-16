@@ -11,7 +11,7 @@ import {
   Menu,
   X,
 } from "lucide-react";
-import LogoutButton from "./components/LogoutButton";
+import LogoutButton from "../../components/shared/LogoutButton";
 
 const links = [
   { href: "/inventario", label: "Equipos", icon: LayoutGrid },
@@ -37,7 +37,7 @@ export default function Sidebar({ children }: { children: React.ReactNode }) {
             <Boxes className="h-4 w-4" />
           </div>
           <span className="text-base font-semibold text-slate-900">
-            Inventario
+            Inventario TI
           </span>
         </div>
         <button
@@ -84,7 +84,7 @@ export default function Sidebar({ children }: { children: React.ReactNode }) {
                 <Boxes className="h-4 w-4" />
               </div>
               <h2 className="text-base font-semibold text-slate-900">
-                Inventario
+                Inventario TI
               </h2>
             </div>
             <button
@@ -107,7 +107,7 @@ export default function Sidebar({ children }: { children: React.ReactNode }) {
                   <Boxes className="h-4 w-4" />
                 </div>
                 <h2 className="text-base font-semibold text-slate-900">
-                  Inventario
+                  Inventario TI
                 </h2>
               </div>
               <ChevronLeft className="h-4 w-4 text-slate-400" />

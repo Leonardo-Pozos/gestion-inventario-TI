@@ -1,7 +1,7 @@
 import { createClient } from "@/lib/supabase/server";
 import { AlertCircle } from "lucide-react";
 import { Equipo } from "@/types/equipo";
-import EquiposTable from "../components/EquiposTable";
+import EquiposTable from "../../../features/equipos/components/EquiposTable";
 
 export default async function EquiposPage() {
   const supabase = await createClient();

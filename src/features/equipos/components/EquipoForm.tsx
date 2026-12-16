@@ -13,7 +13,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import type { Equipo } from "@/types/equipo";
-import SubmitButton from "./SubmitButton";
+import SubmitButton from "../../../components/shared/SubmitButton";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import { parseAccesorios } from "@/lib/validations/equipo";

@@ -21,7 +21,7 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
-import { eliminarEquipo } from "../inventario/actions";
+import { eliminarEquipo } from "../../../app/(navbar)/inventario/actions";
 import { Equipo } from "@/types/equipo";
 import { EquipoDetailsDialog } from "./EquipoDetailsDialog";
 
