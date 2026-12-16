@@ -3,14 +3,7 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import {
-  LayoutGrid,
-  PlusCircle,
-  Boxes,
-  ChevronLeft,
-  Menu,
-  X,
-} from "lucide-react";
+import { LayoutGrid, PlusCircle, Boxes, ChevronLeft, Menu, X } from "lucide-react";
 import LogoutButton from "../../components/shared/LogoutButton";
 
 const links = [
@@ -70,11 +63,9 @@ export default function Sidebar({ children }: { children: React.ReactNode }) {
 
       {/* Sidebar: Drawer fijo en celular / Sticky colapsable en escritorio */}
       <aside
-        className={`fixed inset-y-0 left-0 z-40 flex h-dvh flex-col justify-between overflow-hidden border-r border-slate-200 bg-white transition-all duration-300 ease-in-out md:sticky md:top-0 md:z-auto md:h-screen ${
-          mobileOpen ? "w-64 p-4 translate-x-0" : "-translate-x-full w-64 p-4"
-        } md:translate-x-0 ${
-          desktopOpen ? "md:w-60 md:p-4" : "md:w-0 md:border-r-0 md:p-0"
-        }`}
+        className={`fixed inset-y-0 left-0 z-40 flex h-dvh flex-col justify-between overflow-hidden border-r border-slate-200 bg-white transition-all duration-300 ease-in-out md:sticky md:top-0 md:z-auto md:h-screen ${mobileOpen ? "w-64 p-4 translate-x-0" : "-translate-x-full w-64 p-4"
+          } md:translate-x-0 ${desktopOpen ? "md:w-60 md:p-4" : "md:w-0 md:border-r-0 md:p-0"
+          }`}
       >
         <div className="w-56 shrink-0">
           {/* Encabezado para celular */}
@@ -121,11 +112,10 @@ export default function Sidebar({ children }: { children: React.ReactNode }) {
                 <Link
                   key={href}
                   href={href}
-                  className={`flex items-center gap-2.5 rounded-lg px-3 py-2.5 text-sm font-medium transition md:py-2 ${
-                    active
-                      ? "bg-blue-950 text-white"
-                      : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
-                  }`}
+                  className={`flex items-center gap-2.5 rounded-lg px-3 py-2.5 text-sm font-medium transition md:py-2 ${active
+                    ? "bg-blue-950 text-white"
+                    : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
+                    }`}
                 >
                   <Icon className="h-4 w-4 shrink-0" />
                   {label}
