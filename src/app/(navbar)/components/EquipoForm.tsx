@@ -132,13 +132,15 @@ export default function EquipoForm({
         <div className="space-y-2">
           <Label htmlFor="type">Tipo *</Label>
           <Select
-            name="type"
             required
             value={tipo}
-            onValueChange={handleTipoChange}
-            disabled={isEditing}
+            onValueChange={isEditing ? undefined : handleTipoChange}
           >
-            <SelectTrigger id="type" className="w-full bg-white disabled:opacity-60 disabled:cursor-not-allowed">
+            <SelectTrigger
+              id="type"
+              className="w-full bg-white disabled:opacity-60 disabled:cursor-not-allowed"
+              disabled={isEditing}
+            >
               <SelectValue placeholder="Selecciona un tipo" />
             </SelectTrigger>
             <SelectContent className="bg-white z-50 shadow-lg">
@@ -148,6 +150,9 @@ export default function EquipoForm({
               <SelectItem value="Impresora">Impresora</SelectItem>
             </SelectContent>
           </Select>
+
+          <input type="hidden" name="type" value={tipo} />
+
           {isEditing && (
             <p className="text-xs text-slate-400">
               El tipo no se puede modificar una vez creado el equipo.
