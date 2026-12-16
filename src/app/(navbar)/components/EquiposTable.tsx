@@ -216,7 +216,7 @@ export default function EquiposTable({ equipos }: { equipos: Equipo[] }) {
                       <TableCell className="text-slate-600">
                         {equipo.type}
                       </TableCell>
-                      <TableCell className="text-xs text-slate-600">
+                      <TableCell className="max-w-[80px] truncate text-xs text-slate-600">
                         {equipo.serial_number}
                       </TableCell>
                       <TableCell className="text-slate-600">

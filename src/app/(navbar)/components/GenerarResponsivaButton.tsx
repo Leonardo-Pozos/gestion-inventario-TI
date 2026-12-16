@@ -36,7 +36,7 @@ export function GenerarResponsivaButton({ equipo }: { equipo: Equipo }) {
   };
 
   return (
-    <Button variant="outline" className="bg-blue-900 text-white cursor-pointer hover:bg-blue-950" onClick={handleClick} disabled={isPending}>
+    <Button variant="outline" size="lg" className="bg-blue-900 text-white cursor-pointer hover:bg-blue-950" onClick={handleClick} disabled={isPending}>
       {isPending ? (
         <Loader2 className="h-4 w-4 animate-spin" />
       ) : (

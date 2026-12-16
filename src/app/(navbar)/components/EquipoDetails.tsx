@@ -60,7 +60,7 @@ function DetailItem({
         ) : isEmpty ? (
           <span className="font-normal text-slate-400">Sin registro</span>
         ) : (
-          <span className={mono ? "font-mono text-[13px] tracking-tight text-slate-800" : undefined}>
+          <span className={mono ? "font-mono text-[13px] tracking-tight text-slate-800 break-all" : undefined}>
             {value}
           </span>
         )}
