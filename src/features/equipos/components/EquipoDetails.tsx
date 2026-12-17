@@ -82,9 +82,8 @@ export function EquipoDetails({ equipo }: { equipo: Equipo }) {
         : "Comentario";
 
   return (
-    <div className="overflow-hidden rounded-xl border border-slate-200/90 bg-white shadow-xs">
-      {/* Encabezado sutil con estado */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 bg-slate-50/70 px-5 py-3.5">
+    <div className="flex max-h-[85dvh] flex-col overflow-hidden rounded-xl border border-slate-200/90 bg-white shadow-xs">
+      <div className="sticky top-0 z-10 flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 bg-slate-50/70 px-5 py-3.5">
         <div>
           <p className="text-xs font-medium text-slate-500">Ficha técnica del equipo</p>
           <p className="text-sm font-semibold text-slate-900">
@@ -100,19 +99,32 @@ export function EquipoDetails({ equipo }: { equipo: Equipo }) {
         </span>
       </div>
 
-      {/* Cuerpo principal */}
-      <div className="divide-y divide-slate-100 px-5 py-4">
-        <dl className="grid grid-cols-1 gap-x-6 gap-y-4 pb-5 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="divide-y divide-slate-100 overflow-y-auto px-5 py-4">
+        <dl className="grid grid-cols-2 gap-x-6 gap-y-4 pb-5 sm:grid-cols-2 lg:grid-cols-3">
           <DetailItem label="N° Serie" value={equipo.serial_number} mono />
           <DetailItem label="Tipo" value={equipo.type} />
           <DetailItem label="Marca" value={equipo.brand} />
           <DetailItem label="Modelo" value={equipo.model} />
           <DetailItem label="Fecha de Registro" value={formatFecha(equipo.created_at)} />
           <DetailItem label="Ultima Actualización" value={formatFecha(equipo.updated_at)} />
-          <DetailItem label="Dirección IP" value={equipo.ip_address} />
+          {equipo.type == "PC" || equipo.type == "Impresora" && (
+            <DetailItem label="Dirección IP">
+              {equipo.ip_address ? (
+                <a
+                  href={`http://${equipo.ip_address}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-mono tracking-tight text-blue-600 hover:text-blue-800 hover:underline cursor-pointer break-all"
+                >
+                  {equipo.ip_address}
+                </a>
+              ) : (
+                <span className="font-normal text-slate-400">Sin registro</span>
+              )}
+            </DetailItem>
+          )}
         </dl>
 
-        {/* Bloque de asignación cuando aplica */}
         {isAsignado && (
           <div className="py-5">
             <h4 className="mb-3 text-xs font-semibold uppercase tracking-wider text-slate-400">
@@ -125,7 +137,6 @@ export function EquipoDetails({ equipo }: { equipo: Equipo }) {
           </div>
         )}
 
-        {/* Accesorios y notas */}
         <div className="space-y-4 pt-5">
           <DetailItem label="Accesorios">
             {accesorios.length > 0 ? (
@@ -154,7 +165,7 @@ export function EquipoDetails({ equipo }: { equipo: Equipo }) {
               </dd>
             </div>
           )}
-          <div className=" p-3.5 text-center">
+          <div className="p-3.5 text-center">
             <GenerarResponsivaButton equipo={equipo} />
           </div>
         </div>

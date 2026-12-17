@@ -229,10 +229,10 @@ export default function EquiposTable({ equipos }: { equipos: Equipo[] }) {
                       <TableCell className="text-slate-600">
                         {equipo.assigned_to ?? "—"}
                       </TableCell>
-                      <TableCell className="text-slate-600">
+                      <TableCell className="max-w-[100px] truncate text-slate-600">
                         {equipo.area ?? "—"}
                       </TableCell>
-                      <TableCell className="max-w-[160px] truncate text-slate-600">
+                      <TableCell className="text-slate-600">
                         {formatFecha(equipo.updated_at)}
                       </TableCell>
                       <TableCell>
