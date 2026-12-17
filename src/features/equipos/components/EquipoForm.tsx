@@ -20,6 +20,7 @@ type EquipoFormProps = {
 
 const ACCESORIOS_OPCIONES = ["Mouse", "Teclado", "Cargador"];
 const TIPOS_SIN_ACCESORIOS = ["Monitor", "Impresora"];
+const TIPOS_CON_IP = ["PC", "Impresora"];
 
 function preventBlankValue(
   e: React.FormEvent<HTMLInputElement | HTMLTextAreaElement>
@@ -27,6 +28,20 @@ function preventBlankValue(
   const target = e.currentTarget;
   if (target.value !== "" && target.value.trim() === "") {
     target.setCustomValidity("Este campo no puede contener solo espacios en blanco");
+  } else {
+    target.setCustomValidity("");
+  }
+}
+
+function validarFormatoIP(
+  e: React.FormEvent<HTMLInputElement>
+) {
+  const target = e.currentTarget;
+  const ipv4Regex =
+    /^(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)(\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)){3}$/;
+
+  if (target.value !== "" && !ipv4Regex.test(target.value.trim())) {
+    target.setCustomValidity("Ingresa una dirección IP válida (ej. 192.168.1.10)");
   } else {
     target.setCustomValidity("");
   }
@@ -49,6 +64,7 @@ export default function EquipoForm({
   const accesoriosBloqueados = TIPOS_SIN_ACCESORIOS.includes(tipo);
   const isEditing = Boolean(defaultValues);
   const comentarioObligatorio = isMantenimiento || isBaja;
+  const mostrarIP = TIPOS_CON_IP.includes(tipo);
   const comentarioLabel = isBaja
     ? "Motivo"
     : isMantenimiento
@@ -196,6 +212,19 @@ export default function EquipoForm({
                 required
               />
             </div>
+          </div>
+        )}
+
+        {mostrarIP && (
+          <div className="space-y-2">
+            <Label htmlFor="ip_address">Dirección IP</Label>
+            <Input
+              id="ip_address"
+              name="ip_address"
+              placeholder="192.168.1.10"
+              defaultValue={defaultValues?.ip_address ?? ""}
+              onInput={validarFormatoIP}
+            />
           </div>
         )}
 

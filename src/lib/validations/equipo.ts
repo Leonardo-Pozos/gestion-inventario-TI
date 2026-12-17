@@ -6,6 +6,7 @@ type EquipoData = {
   status: string | null;
   assigned_to: string | null;
   area: string | null;
+  ip_address: string | null;
   accessories: string | null;
   comment: string | null;
 };
@@ -29,6 +30,7 @@ export function parseEquipoFormData(formData: FormData): EquipoData {
     status: limpiar(formData.get("status")),
     assigned_to: limpiar(formData.get("assigned_to")),
     area: limpiar(formData.get("area")),
+    ip_address: limpiar(formData.get("ip_address")),
     accessories: limpiar(formData.get("accessories")),
     comment: limpiar(formData.get("comment")),
   };
@@ -45,6 +47,22 @@ export function validarEquipo(data: EquipoData): string | null {
 
   if (!data.status || !ESTADOS_VALIDOS.includes(data.status)) {
     return "Selecciona un estado válido";
+  }
+
+  const IPV4_REGEX =
+    /^(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)(\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)){3}$/;
+
+  // Dentro de validarEquipo, después de validar type/status:
+  if (data.ip_address && !IPV4_REGEX.test(data.ip_address)) {
+    return "La dirección IP no tiene un formato válido";
+  }
+
+  if (
+    data.ip_address &&
+    data.type !== "PC" &&
+    data.type !== "Impresora"
+  ) {
+    return `Los equipos de tipo ${data.type} no deben tener una dirección IP`;
   }
 
   if (data.status === "Asignado") {

@@ -109,6 +109,7 @@ export function EquipoDetails({ equipo }: { equipo: Equipo }) {
           <DetailItem label="Modelo" value={equipo.model} />
           <DetailItem label="Fecha de Registro" value={formatFecha(equipo.created_at)} />
           <DetailItem label="Ultima Actualización" value={formatFecha(equipo.updated_at)} />
+          <DetailItem label="Dirección IP" value={equipo.ip_address} />
         </dl>
 
         {/* Bloque de asignación cuando aplica */}

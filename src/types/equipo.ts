@@ -7,6 +7,7 @@ export interface Equipo {
   type: string;
   assigned_to: string | null;
   area: string | null;
+  ip_address: string | null;
   accessories: string | null;
   status: string;
   updated_at: string | null;
