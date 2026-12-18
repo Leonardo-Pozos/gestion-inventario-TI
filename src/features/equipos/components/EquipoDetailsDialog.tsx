@@ -20,7 +20,7 @@ export function EquipoDetailsDialog({ equipo }: { equipo: Equipo }) {
             />
           }
         />
-        <TooltipContent>Ver detalles</TooltipContent>
+        <TooltipContent className="bg-slate-900 text-white text-xs px-2 py-1 rounded-md shadow-md z-50">Ver detalles</TooltipContent>
       </Tooltip>
 
       <DialogContent className="bg-white sm:max-w-lg">

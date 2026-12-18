@@ -164,10 +164,13 @@ export function EquipoDetails({ equipo }: { equipo: Equipo }) {
                 {equipo.comment}
               </dd>
             </div>
+          )}          
+          
+          {equipo.type !== 'Impresora' && (
+            <div className="p-3.5 text-center">
+              <GenerarResponsivaButton equipo={equipo} />
+            </div>
           )}
-          <div className="p-3.5 text-center">
-            <GenerarResponsivaButton equipo={equipo} />
-          </div>
         </div>
       </div>
     </div>

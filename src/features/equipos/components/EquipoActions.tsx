@@ -32,7 +32,7 @@ export default function EquipoActions({ equipo }: { equipo: Equipo }) {
 
   return (
     <div>
-      <EquipoDetailsDialog equipo={equipo}/>
+      <EquipoDetailsDialog equipo={equipo} />
       <Tooltip>
         <TooltipTrigger
           render={
@@ -47,26 +47,35 @@ export default function EquipoActions({ equipo }: { equipo: Equipo }) {
             </Button>
           }
         />
-        <TooltipContent>Editar</TooltipContent>
+        <TooltipContent className="bg-slate-900 text-white text-xs px-2 py-1 rounded-md shadow-md z-50">Editar</TooltipContent>
       </Tooltip>
 
       <AlertDialog>
-        <AlertDialogTrigger
-          render={
-            <Button
-              variant="ghost"
-              size="icon"
-              disabled={isPending}
-              className="h-8 w-8 hover:bg-red-50 cursor-pointer"
-            >
-              {isPending ? (
-                <Loader2 className="h-4 w-4 animate-spin text-red-600" />
-              ) : (
-                <Trash2 className="h-4 w-4 text-red-600" />
-              )}
-            </Button>
-          }
-        />
+        <Tooltip>
+          <TooltipTrigger
+            render={
+              <AlertDialogTrigger
+                render={
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    disabled={isPending}
+                    className="h-8 w-8 hover:bg-red-50 cursor-pointer"
+                  >
+                    {isPending ? (
+                      <Loader2 className="h-4 w-4 animate-spin text-red-600" />
+                    ) : (
+                      <Trash2 className="h-4 w-4 text-red-600" />
+                    )}
+                  </Button>
+                }
+              />
+            }
+          />
+          <TooltipContent className="bg-slate-900 text-white text-xs px-2 py-1 rounded-md shadow-md z-50">
+            Eliminar
+          </TooltipContent>
+        </Tooltip>
 
         <AlertDialogContent className="bg-white">
           <AlertDialogHeader>
