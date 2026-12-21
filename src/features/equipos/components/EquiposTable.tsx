@@ -102,10 +102,6 @@ export default function EquiposTable({ equipos }: { equipos: Equipo[] }) {
         hasActiveFilters={hasActiveFilters}
       />
 
-      <p className="mb-3 text-sm text-slate-500">
-        {filteredEquipos.length} de {equipos.length} equipos
-      </p>
-
       {filteredEquipos.length === 0 ? (
         <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-slate-200 bg-white py-16 px-4 text-center">
           <p className="text-sm text-slate-500">
